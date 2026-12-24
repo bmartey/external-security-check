@@ -1,0 +1,19 @@
+name: Suggest a check
+description: A new read-only check or an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Please leave out real domains, usernames, passwords and keys.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this check find?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How can it be checked with normal public requests only?
+    validations:
+      required: true
