@@ -234,9 +234,10 @@ if [ $IS_IP = 0 ]; then
        echo "$dm" | grep -qi 'rua=' || flag ISSUE "DMARC has no rua= report address, so no reports will arrive"
        pct="$(echo "$dm" | grep -oiE 'pct=[0-9]+' | cut -d= -f2)"; [ -n "$pct" ] && [ "$pct" -lt 100 ] && flag CHECK "DMARC applies to only $pct% of failing mail (pct=$pct)"
        echo "$dm" | grep -qiE 'p=(reject|quarantine)' && echo "$dm" | grep -qi 'sp=none' && flag CHECK "DMARC subdomain policy sp=none: subdomains can still be spoofed"; fi
-  mx="$(q MX "$D" | grep -i 'mail exchanger' | sed 's/.*= //' | tr '\n' ' ')"; flag INFO "MX: ${mx:-none}"
+  mx="$(q MX "$D" | grep -i 'mail exchanger' | sed 's/.*= //; s/\.$//' | tr '\n' ' ')"; flag INFO "MX: ${mx:-none}"
   for s in selector1 selector2 selector1-azurecomm-prod-net selector2-azurecomm-prod-net google default k1 s1 s2; do
     out="$(q CNAME "$s._domainkey.$D")"; cn="$(echo "$out" | grep -i 'canonical name' | sed 's/.*= //' | head -1)"
+    cn="${cn%.}"   # Linux nslookup ends names with a dot
     tx="$(q TXT "$s._domainkey.$D" | grep -io 'v=DKIM1' | head -1)"
     if [ -n "$cn" ]; then
       if echo "$cn" | grep -qi "\.$D\$"; then flag ISSUE "DKIM $s CNAME is broken (target ends in .$D - missing trailing dot): $cn"
