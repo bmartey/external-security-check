@@ -314,7 +314,7 @@ bash tests/test_esc.sh
 
 ## Related tools
 
-- **Use it with an AI agent:** [Agent Skills](https://github.com/bmartey/agent-skills) has a `external-security-check` skill for this tool. In Claude Code: `/plugin marketplace add bmartey/agent-skills`, then `/plugin install agent-skills@agent-skills`.
+- **Use it with an AI agent:** [Agent Skills](https://github.com/bmartey/agent-skills) has an `external-security-check` skill for this tool. In Claude Code: `/plugin marketplace add bmartey/agent-skills`, then `/plugin install agent-skills@agent-skills`.
 
 More small open tools by the same author:
 
