@@ -26,7 +26,8 @@ class Site(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         q = parse_qs(u.query)
         if u.path == "/" and q.get("author") == ["1"]:
-            return self.send(301, extra={"Location": f"http://{self.headers['Host']}/author/demoadmin/"})
+            # Built from the server's own address, never from the request.
+            return self.send(301, extra={"Location": f"http://127.0.0.1:{self.server.server_port}/author/demoadmin/"})
         if u.path == "/":
             return self.send(200, HOME, extra={
                 "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'",
