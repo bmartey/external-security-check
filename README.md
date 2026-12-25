@@ -1,5 +1,7 @@
 # External security check
 
+[![Tests](https://github.com/bmartey/external-security-check/actions/workflows/tests.yml/badge.svg)](https://github.com/bmartey/external-security-check/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/bmartey/external-security-check/badge)](https://scorecard.dev/viewer/?uri=github.com/bmartey/external-security-check)
+
 A quick, **read-only** check of a live website from the outside, the way a scanner or attacker sees it. It's one Bash script, it takes 2 to 5 minutes, and it stores nothing.
 
 ```
@@ -309,6 +311,20 @@ bash tests/test_esc.sh
 ```
 
 `tests/test_esc.sh` starts a local fake WordPress site (`tests/fake_site.py`, Python 3 needed) with planted problems, runs the check against it, and makes sure each problem is found and the username is masked. GitHub runs it on Linux and Windows, and also builds the Docker image and runs it against the fake site.
+
+## Related tools
+
+- **Use it with an AI agent:** [Agent Skills](https://github.com/bmartey/agent-skills) has a `external-security-check` skill for this tool. In Claude Code: `/plugin marketplace add bmartey/agent-skills`, then `/plugin install agent-skills@agent-skills`.
+
+More small open tools by the same author:
+
+- [AI Memory Starter Kit](https://github.com/bmartey/ai-memory-starter-kit): a memory for your AI coding assistant that lasts between chats
+- [Local Release Pipeline](https://github.com/bmartey/local-release-pipeline): CI, staging and release for small web apps, from your own computer
+- [Clean GitHub Copy](https://github.com/bmartey/clean-github-copy): publish a clean, general copy of a private project
+- [Secure App Starter](https://github.com/bmartey/secure-app-starter): security standards, an app checklist and passkey sign-in
+- [Agent Skills](https://github.com/bmartey/agent-skills): skills that let an AI coding agent run these tools for you
+- [SSL Converter](https://github.com/bmartey/ssl-converter): convert certificates and keys between formats
+- [Domain Search](https://github.com/bmartey/domain-search): find your hostnames and watch their certificates and uptime
 
 ## Contributing and security
 
